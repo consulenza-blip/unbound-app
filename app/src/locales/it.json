@@ -1,0 +1,211 @@
+{
+  "common": {
+    "continue": "Continua",
+    "save": "Salva",
+    "cancel": "Annulla",
+    "retry": "Riprova",
+    "delete": "Elimina",
+    "optional": "Facoltativo"
+  },
+  "errors": {
+    "generic": "Qualcosa è andato storto. Riprova.",
+    "network_error": "Connessione non riuscita. Controlla internet e riprova.",
+    "server_error": "Errore del server. Riprova tra poco.",
+    "too_many_requests": "Troppi tentativi. Aspetta qualche minuto e riprova.",
+    "invalid_credentials": "Email o password non corrette.",
+    "email_not_verified": "Devi ancora confermare la tua email. Apri il link che ti abbiamo inviato.",
+    "account_suspended": "Questo account è sospeso. Scrivi all'assistenza.",
+    "session_expired": "La sessione è scaduta. Accedi di nuovo.",
+    "unauthorized": "La sessione è scaduta. Accedi di nuovo.",
+    "token_expired": "La sessione è scaduta. Accedi di nuovo.",
+    "invalid_input": "Controlla i campi evidenziati.",
+    "profile_incomplete": "Completa nome, paese e città per continuare.",
+    "max_photos": "Hai raggiunto il numero massimo di foto.",
+    "photo_too_large": "La foto è troppo grande.",
+    "photo_too_small": "La foto è troppo piccola (minimo 200 × 200 pixel).",
+    "photo_invalid_type": "Formato non supportato. Usa una foto JPEG, PNG o WebP.",
+    "photo_missing": "Nessuna foto ricevuta. Riprova.",
+    "not_found": "Elemento non trovato."
+  },
+  "fieldErrors": {
+    "invalid": "Valore non valido.",
+    "weak": "Almeno 8 caratteri, con almeno una lettera e un numero.",
+    "underage": "UNBOUND è riservata alle persone maggiorenni.",
+    "required": "Obbligatorio.",
+    "length": "Lunghezza non valida.",
+    "too_many": "Hai scelto troppe opzioni.",
+    "mismatch": "I dati non corrispondono."
+  },
+  "offline": {
+    "title": "Sei offline",
+    "body": "Non riusciamo a raggiungere UNBOUND. Controlla la connessione e riprova."
+  },
+  "welcome": {
+    "tagline": "Uno spazio per donne che amano le donne: conoscersi, fare amicizia, innamorarsi, uscire insieme. Senza etichette e senza giudizi.",
+    "chooseLanguage": "Lingua",
+    "register": "Crea un account",
+    "login": "Accedi"
+  },
+  "login": {
+    "title": "Accedi",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Accedi",
+    "forgot": "Password dimenticata?",
+    "noAccount": "Non hai un account? Registrati",
+    "resend": "Invia di nuovo l'email di conferma"
+  },
+  "register": {
+    "title": "Crea il tuo account",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "Almeno 8 caratteri, con almeno una lettera e un numero.",
+    "birthDate": "Data di nascita",
+    "birthDatePlaceholder": "GG/MM/AAAA",
+    "birthDateHint": "Serve solo a calcolare l'età: la data non viene mai mostrata.",
+    "adult": "Confermo di avere almeno 18 anni.",
+    "termsPrefix": "Accetto i",
+    "termsLink": "Termini d'uso",
+    "and": "e",
+    "privacyLink": "l'Informativa privacy",
+    "sensitive": "Acconsento al trattamento dei dati sul mio orientamento e sulle mie preferenze relazionali, necessari per usare UNBOUND. Posso revocare il consenso in qualsiasi momento.",
+    "ageNote": "La conferma dell'età non è una verifica d'identità.",
+    "submit": "Registrati",
+    "haveAccount": "Hai già un account? Accedi"
+  },
+  "checkEmail": {
+    "title": "Controlla la tua email",
+    "body": "Ti abbiamo scritto a {{email}}. Apri il link nell'email per attivare l'account, poi accedi.",
+    "spam": "Non la trovi? Guarda anche nella cartella spam.",
+    "resend": "Invia di nuovo",
+    "resent": "Fatto: se l'account non è ancora attivo, ti abbiamo inviato una nuova email."
+  },
+  "forgot": {
+    "title": "Password dimenticata",
+    "body": "Scrivi la tua email: se è registrata, riceverai un link per sceglierne una nuova.",
+    "submit": "Invia il link",
+    "sent": "Se l'indirizzo è registrato, troverai l'email tra pochi minuti."
+  },
+  "onboarding": {
+    "step": "Passo {{n}} di {{total}}",
+    "profileTitle": "Il tuo profilo",
+    "profileIntro": "Solo nome, paese e città sono obbligatori. Il resto puoi aggiungerlo quando vuoi."
+  },
+  "profile": {
+    "displayName": "Nome visualizzato",
+    "country": "Paese",
+    "city": "Città",
+    "cityHint": "Scrivi la tua città: non usiamo la posizione GPS.",
+    "bio": "Biografia",
+    "bioPlaceholder": "Racconta qualcosa di te…",
+    "spokenLanguages": "Lingue che parli",
+    "identity": "Come ti definisci",
+    "identityHint": "Facoltativo",
+    "relationshipStatus": "Stato sentimentale",
+    "statusHint": "Facoltativo. Essere in una relazione non ti rende indisponibile.",
+    "preferences": "Preferenze relazionali",
+    "preferencesHint": "Facoltativo. Nessuna scelta vale più di un'altra.",
+    "lookingFor": "Cosa cerchi su UNBOUND",
+    "interests": "Interessi",
+    "interestsHint": "{{n}} su {{max}}",
+    "privacyNote": "La tua età è visibile, la data di nascita mai."
+  },
+  "photos": {
+    "title": "Le tue foto",
+    "intro": "Fino a 6 foto. La prima è quella principale.",
+    "counter": "{{n}} di {{max}} foto",
+    "main": "Principale",
+    "makeMain": "Rendi principale",
+    "replace": "Sostituisci",
+    "uploading": "Caricamento…",
+    "add": "Aggiungi una foto",
+    "deleteTitle": "Eliminare la foto?",
+    "deleteConfirm": "La foto verrà cancellata definitivamente.",
+    "optionalNote": "Le foto sono facoltative: puoi aggiungerle anche dopo."
+  },
+  "home": {
+    "editProfile": "Modifica profilo",
+    "managePhotos": "Gestisci foto",
+    "noPhoto": "Nessuna foto"
+  },
+  "settings": {
+    "title": "Impostazioni",
+    "language": "Lingua",
+    "email": "Email dell'account",
+    "account": "Account",
+    "logout": "Esci",
+    "logoutConfirm": "Vuoi uscire da UNBOUND su questo telefono?"
+  },
+  "options": {
+    "country": {
+      "IT": "Italia",
+      "ES": "Spagna"
+    },
+    "relationship_status": {
+      "single": "Single",
+      "in_relationship": "In una relazione",
+      "open_relationship": "In una relazione aperta",
+      "complicated": "È complicato",
+      "prefer_not_say": "Preferisco non dirlo"
+    },
+    "identity": {
+      "lesbian": "Lesbica",
+      "bisexual": "Bisessuale",
+      "queer": "Queer",
+      "pansexual": "Pansessuale",
+      "other": "Altro",
+      "prefer_not_say": "Preferisco non dirlo"
+    },
+    "preference": {
+      "monogamy": "Monogamia",
+      "open_relationship": "Relazione aperta",
+      "ethical_non_monogamy": "Non monogamia etica",
+      "polyamory": "Poliamore",
+      "exploring": "In esplorazione",
+      "other": "Altro"
+    },
+    "looking_for": {
+      "friendship": "Amicizia",
+      "dating": "Incontri",
+      "long_term": "Relazione stabile",
+      "socializing": "Socializzare",
+      "exploring": "Esplorare",
+      "other": "Altro"
+    },
+    "spoken_language": {
+      "it": "Italiano",
+      "es": "Spagnolo",
+      "en": "Inglese",
+      "ca": "Catalano",
+      "fr": "Francese",
+      "de": "Tedesco",
+      "pt": "Portoghese"
+    },
+    "interest": {
+      "music": "Musica",
+      "concerts": "Concerti",
+      "cinema": "Cinema",
+      "tv_series": "Serie TV",
+      "reading": "Lettura",
+      "writing": "Scrittura",
+      "art": "Arte",
+      "photography": "Fotografia",
+      "theatre": "Teatro",
+      "dancing": "Ballo",
+      "travel": "Viaggi",
+      "cooking": "Cucina",
+      "wine": "Vino",
+      "sports": "Sport",
+      "yoga": "Yoga",
+      "hiking": "Escursionismo",
+      "nature": "Natura",
+      "animals": "Animali",
+      "gaming": "Videogiochi",
+      "technology": "Tecnologia",
+      "activism": "Attivismo",
+      "fashion": "Moda",
+      "meditation": "Meditazione",
+      "festivals": "Festival"
+    }
+  }
+}
