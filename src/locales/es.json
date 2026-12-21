@@ -25,7 +25,10 @@
     "photo_too_small": "La foto es demasiado pequeña (mínimo 200 × 200 píxeles).",
     "photo_invalid_type": "Formato no compatible. Usa una foto JPEG, PNG o WebP.",
     "photo_missing": "No hemos recibido ninguna foto. Inténtalo de nuevo.",
-    "not_found": "Elemento no encontrado."
+    "not_found": "Elemento no encontrado.",
+    "daily_like_limit": "Has usado todos los likes de hoy.",
+    "already_rated": "Ya has respondido a este perfil.",
+    "match_ended": "Esta conversación está cerrada."
   },
   "fieldErrors": {
     "invalid": "Valor no válido.",
@@ -95,7 +98,7 @@
     "displayName": "Nombre visible",
     "country": "País",
     "city": "Ciudad",
-    "cityHint": "Escribe tu ciudad: no usamos la ubicación GPS.",
+    "cityHint": "Escribe tu ciudad. La ubicación del teléfono es opcional: puedes activarla en Ajustes.",
     "bio": "Biografía",
     "bioPlaceholder": "Cuenta algo sobre ti…",
     "spokenLanguages": "Idiomas que hablas",
@@ -137,7 +140,10 @@
     "logoutConfirm": "¿Quieres cerrar sesión en UNBOUND en este teléfono?"
   },
   "options": {
-    "country": { "IT": "Italia", "ES": "España" },
+    "country": {
+      "IT": "Italia",
+      "ES": "España"
+    },
     "relationship_status": {
       "single": "Soltera",
       "in_relationship": "En una relación",
@@ -203,6 +209,118 @@
       "fashion": "Moda",
       "meditation": "Meditación",
       "festivals": "Festivales"
+    },
+    "report_reason": {
+      "fake_profile": "Perfil falso",
+      "harassment": "Acoso u ofensas",
+      "inappropriate_content": "Contenido inapropiado",
+      "spam": "Spam o estafa",
+      "underage": "Parece menor de edad",
+      "other": "Otro"
     }
+  },
+  "tabs": {
+    "discover": "Descubrir",
+    "matches": "Matches",
+    "profile": "Perfil"
+  },
+  "myProfile": {
+    "preview": "Así te ven las demás."
+  },
+  "discover": {
+    "distance": "a {{km}} km",
+    "likesLeft": "Likes de hoy: {{left}} de {{limit}}",
+    "pendingLikes_one": "A 1 persona le gustas",
+    "pendingLikes_other": "A {{count}} personas les gustas",
+    "like": "Me gusta",
+    "pass": "Pasar",
+    "emptyTitle": "Por ahora es todo",
+    "empty": "Has visto todos los perfiles disponibles. Vuelve más tarde: llegan personas nuevas.",
+    "emptyWithFilters": "No hay perfiles nuevos con estos filtros. Prueba a ampliarlos.",
+    "needsLocation": "Para filtrar por distancia necesitamos tu ubicación aproximada.",
+    "removeDistance": "Quitar el filtro de distancia",
+    "limitReached": "Has usado los likes de hoy. Se recargan a las {{time}}.",
+    "matchTitle": "¡Es un match!",
+    "matchBody": "Tú y {{name}} os gustáis. Ya podéis escribiros.",
+    "writeMessage": "Escribir un mensaje",
+    "keepDiscovering": "Seguir descubriendo"
+  },
+  "matches": {
+    "you": "Tú: {{text}}",
+    "newMatch": "Nuevo match: ¡escribe tú primero!",
+    "emptyTitle": "Todavía no hay matches",
+    "empty": "Cuando a una persona que te gusta también le gustes, la verás aquí y podréis escribiros."
+  },
+  "chat": {
+    "placeholder": "Escribe un mensaje…",
+    "send": "Enviar",
+    "empty": "Rompe el hielo: escribe a {{name}}.",
+    "closed": "Esta conversación está cerrada.",
+    "viewProfile": "Ver perfil",
+    "unmatch": "Deshacer match",
+    "unmatchTitle": "¿Deshacer el match con {{name}}?",
+    "unmatchBody": "La conversación desaparecerá para las dos y ya no podréis escribiros.",
+    "reportMessageTitle": "¿Denunciar este mensaje?",
+    "unreadable": "Mensaje no disponible"
+  },
+  "safety": {
+    "report": "Denunciar",
+    "block": "Bloquear",
+    "more": "Más acciones",
+    "blockTitle": "¿Bloquear a {{name}}?",
+    "blockBody": "No os veréis más en Descubrir, la conversación se cierra y no podrá escribirte. No recibirá ningún aviso."
+  },
+  "report": {
+    "title": "Denunciar",
+    "intro": "¿Por qué quieres denunciar el perfil de {{name}}? La denuncia es anónima.",
+    "introMessage": "¿Por qué quieres denunciar este mensaje de {{name}}? La denuncia es anónima.",
+    "reason": "Motivo",
+    "note": "Detalles (opcional)",
+    "notePlaceholder": "Cuenta qué ha pasado…",
+    "alsoBlock": "Bloquear también a {{name}}",
+    "submit": "Enviar denuncia",
+    "privacy": "La persona denunciada no sabrá quién la ha denunciado.",
+    "chooseReason": "Elige un motivo.",
+    "thanksTitle": "Gracias",
+    "thanksBody": "Hemos recibido la denuncia y la revisaremos."
+  },
+  "blocked": {
+    "title": "Personas bloqueadas",
+    "manage": "Gestionar personas bloqueadas",
+    "intro": "Las personas bloqueadas no te ven y no pueden escribirte.",
+    "empty": "No has bloqueado a nadie.",
+    "unblock": "Desbloquear",
+    "unblockTitle": "¿Desbloquear a {{name}}?",
+    "unblockBody": "Podréis volver a veros en Descubrir. El match anterior no vuelve.",
+    "noName": "Perfil sin nombre"
+  },
+  "filters": {
+    "title": "Filtros",
+    "age": "Edad",
+    "ageFrom": "Desde",
+    "ageTo": "Hasta",
+    "ageInvalid": "Edad no válida: usa números de 18 a 99, con \"Desde\" no mayor que \"Hasta\".",
+    "distance": "Distancia máxima",
+    "anyDistance": "Cualquiera",
+    "distanceNeedsLocation": "Para filtrar por distancia, comparte tu ubicación aproximada.",
+    "anyCity": "Cualquier ciudad",
+    "anyOf": "Basta con una de las opciones elegidas.",
+    "apply": "Aplicar",
+    "reset": "Borrar filtros"
+  },
+  "location": {
+    "title": "Ubicación",
+    "on": "Compartes una ubicación aproximada (unos 5 km): solo sirve para mostrar la distancia. Las demás ven la distancia, nunca la ubicación.",
+    "off": "No compartes la ubicación. Puedes activarla para ver la distancia con las demás.",
+    "share": "Compartir ubicación aproximada",
+    "stop": "Dejar de compartir la ubicación",
+    "notNow": "Ahora no",
+    "promptTitle": "¿Quieres ver a qué distancia están?",
+    "promptBody": "Comparte una ubicación aproximada (unos 5 km). Las demás solo verán la distancia.",
+    "denied": "Permiso de ubicación denegado. Puedes activarlo en los ajustes del teléfono.",
+    "unavailable": "Ubicación no disponible. Comprueba que la localización del teléfono esté activada."
+  },
+  "userProfile": {
+    "notAvailable": "Este perfil ya no está disponible."
   }
 }

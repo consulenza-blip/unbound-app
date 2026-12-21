@@ -23,6 +23,7 @@ export type Me = {
   age: number | null;
   email_verified: boolean;
   profile: Profile;
+  location_shared: boolean;
   photos: Photo[];
 };
 

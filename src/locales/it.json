@@ -25,7 +25,10 @@
     "photo_too_small": "La foto è troppo piccola (minimo 200 × 200 pixel).",
     "photo_invalid_type": "Formato non supportato. Usa una foto JPEG, PNG o WebP.",
     "photo_missing": "Nessuna foto ricevuta. Riprova.",
-    "not_found": "Elemento non trovato."
+    "not_found": "Elemento non trovato.",
+    "daily_like_limit": "Hai usato tutti i Like di oggi.",
+    "already_rated": "Hai già risposto a questo profilo.",
+    "match_ended": "Questa conversazione è chiusa."
   },
   "fieldErrors": {
     "invalid": "Valore non valido.",
@@ -95,7 +98,7 @@
     "displayName": "Nome visualizzato",
     "country": "Paese",
     "city": "Città",
-    "cityHint": "Scrivi la tua città: non usiamo la posizione GPS.",
+    "cityHint": "Scrivi la tua città. La posizione del telefono è facoltativa: puoi attivarla nelle Impostazioni.",
     "bio": "Biografia",
     "bioPlaceholder": "Racconta qualcosa di te…",
     "spokenLanguages": "Lingue che parli",
@@ -206,6 +209,118 @@
       "fashion": "Moda",
       "meditation": "Meditazione",
       "festivals": "Festival"
+    },
+    "report_reason": {
+      "fake_profile": "Profilo falso",
+      "harassment": "Molestie o offese",
+      "inappropriate_content": "Contenuti inappropriati",
+      "spam": "Spam o truffa",
+      "underage": "Sembra minorenne",
+      "other": "Altro"
     }
+  },
+  "tabs": {
+    "discover": "Scopri",
+    "matches": "Match",
+    "profile": "Profilo"
+  },
+  "myProfile": {
+    "preview": "Così ti vedono le altre."
+  },
+  "discover": {
+    "distance": "a {{km}} km",
+    "likesLeft": "Like di oggi: {{left}} su {{limit}}",
+    "pendingLikes_one": "1 persona ti ha messo Like",
+    "pendingLikes_other": "{{count}} persone ti hanno messo Like",
+    "like": "Mi piace",
+    "pass": "Passa",
+    "emptyTitle": "Per ora è tutto",
+    "empty": "Hai visto tutti i profili disponibili. Torna più tardi: arrivano nuove persone.",
+    "emptyWithFilters": "Nessun nuovo profilo con questi filtri. Prova ad allargarli.",
+    "needsLocation": "Per filtrare per distanza serve la tua posizione approssimativa.",
+    "removeDistance": "Togli il filtro distanza",
+    "limitReached": "Hai usato i Like di oggi. Si ricaricano alle {{time}}.",
+    "matchTitle": "È un match!",
+    "matchBody": "Tu e {{name}} vi piacete. Ora potete scrivervi.",
+    "writeMessage": "Scrivi un messaggio",
+    "keepDiscovering": "Continua a scoprire"
+  },
+  "matches": {
+    "you": "Tu: {{text}}",
+    "newMatch": "Nuovo match: scrivi tu per prima!",
+    "emptyTitle": "Ancora nessun match",
+    "empty": "Quando a una persona che ti piace piaci anche tu, la trovi qui e potete scrivervi."
+  },
+  "chat": {
+    "placeholder": "Scrivi un messaggio…",
+    "send": "Invia",
+    "empty": "Rompi il ghiaccio: scrivi a {{name}}.",
+    "closed": "Questa conversazione è chiusa.",
+    "viewProfile": "Vedi profilo",
+    "unmatch": "Annulla match",
+    "unmatchTitle": "Annullare il match con {{name}}?",
+    "unmatchBody": "La conversazione sparirà per entrambe e non potrete più scrivervi.",
+    "reportMessageTitle": "Segnalare questo messaggio?",
+    "unreadable": "Messaggio non disponibile"
+  },
+  "safety": {
+    "report": "Segnala",
+    "block": "Blocca",
+    "more": "Altre azioni",
+    "blockTitle": "Bloccare {{name}}?",
+    "blockBody": "Non vi vedrete più in Scopri, la conversazione si chiude e non potrà scriverti. Non riceverà nessun avviso."
+  },
+  "report": {
+    "title": "Segnala",
+    "intro": "Perché vuoi segnalare il profilo di {{name}}? La segnalazione è anonima.",
+    "introMessage": "Perché vuoi segnalare questo messaggio di {{name}}? La segnalazione è anonima.",
+    "reason": "Motivo",
+    "note": "Dettagli (facoltativo)",
+    "notePlaceholder": "Racconta cosa è successo…",
+    "alsoBlock": "Blocca anche {{name}}",
+    "submit": "Invia segnalazione",
+    "privacy": "La persona segnalata non saprà chi l'ha segnalata.",
+    "chooseReason": "Scegli un motivo.",
+    "thanksTitle": "Grazie",
+    "thanksBody": "Abbiamo ricevuto la segnalazione e la esamineremo."
+  },
+  "blocked": {
+    "title": "Persone bloccate",
+    "manage": "Gestisci persone bloccate",
+    "intro": "Le persone bloccate non ti vedono e non possono scriverti.",
+    "empty": "Non hai bloccato nessuna.",
+    "unblock": "Sblocca",
+    "unblockTitle": "Sbloccare {{name}}?",
+    "unblockBody": "Potrete rivedervi in Scopri. Il match precedente non torna.",
+    "noName": "Profilo senza nome"
+  },
+  "filters": {
+    "title": "Filtri",
+    "age": "Età",
+    "ageFrom": "Da",
+    "ageTo": "A",
+    "ageInvalid": "Età non valida: usa numeri da 18 a 99, con \"Da\" non più grande di \"A\".",
+    "distance": "Distanza massima",
+    "anyDistance": "Qualsiasi",
+    "distanceNeedsLocation": "Per filtrare per distanza, condividi la tua posizione approssimativa.",
+    "anyCity": "Qualsiasi città",
+    "anyOf": "Basta una delle opzioni scelte.",
+    "apply": "Applica",
+    "reset": "Azzera i filtri"
+  },
+  "location": {
+    "title": "Posizione",
+    "on": "Condividi una posizione approssimativa (circa 5 km): serve solo per mostrare la distanza. Le altre vedono la distanza, mai la posizione.",
+    "off": "Non condividi la posizione. Puoi attivarla per vedere la distanza dalle altre.",
+    "share": "Condividi posizione approssimativa",
+    "stop": "Smetti di condividere la posizione",
+    "notNow": "Non ora",
+    "promptTitle": "Vuoi vedere quanto sono lontane?",
+    "promptBody": "Condividi una posizione approssimativa (circa 5 km). Le altre vedranno solo la distanza.",
+    "denied": "Permesso di posizione negato. Puoi attivarlo dalle impostazioni del telefono.",
+    "unavailable": "Posizione non disponibile. Controlla che la localizzazione del telefono sia attiva."
+  },
+  "userProfile": {
+    "notAvailable": "Questo profilo non è più disponibile."
   }
 }

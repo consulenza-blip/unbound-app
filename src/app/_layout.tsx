@@ -21,7 +21,7 @@ function Gate() {
     } else if (!completed) {
       if (group !== '(onboarding)') router.replace('/setup-profile');
     } else if (group !== '(main)') {
-      router.replace('/home');
+      router.replace('/discover');
     }
   }, [status, completed, segments, router]);
 
