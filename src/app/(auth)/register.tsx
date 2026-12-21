@@ -3,7 +3,7 @@ import { Linking, Text } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { api, ApiError } from '../../lib/api';
-import { currentLanguage, errorMessage } from '../../lib/i18n';
+import { currentLanguage, errorMessage, legalUrl } from '../../lib/i18n';
 import { ageFromIso, formatDateInput, toIsoDate } from '../../lib/dates';
 import { PRIVACY_URL, TERMS_URL } from '../../config';
 import { Body, Button, Checkbox, ErrorBanner, Field, Screen, Title } from '../../components/ui';
@@ -69,7 +69,7 @@ export default function Register() {
   };
 
   const link = (label: string, url: string) => (
-    <Text style={{ color: colors.pink, textDecorationLine: 'underline' }} onPress={() => Linking.openURL(url)}>
+    <Text style={{ color: colors.pink, textDecorationLine: 'underline' }} onPress={() => Linking.openURL(legalUrl(url))}>
       {label}
     </Text>
   );

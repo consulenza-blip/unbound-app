@@ -32,6 +32,11 @@ export function currentLanguage(): Lang {
   return i18n.language === 'es' ? 'es' : 'it';
 }
 
+/** Indirizzo di una pagina legale nella lingua dell'app */
+export function legalUrl(base: string): string {
+  return `${base}?lang=${currentLanguage()}`;
+}
+
 /** Etichetta tradotta di un'opzione, es. optionLabel('interest', 'music') */
 export function optionLabel(kind: string, code: string): string {
   return i18n.t(`options.${kind}.${code}`, { defaultValue: code });

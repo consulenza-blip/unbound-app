@@ -28,7 +28,9 @@
     "not_found": "Elemento non trovato.",
     "daily_like_limit": "Hai usato tutti i Like di oggi.",
     "already_rated": "Hai già risposto a questo profilo.",
-    "match_ended": "Questa conversazione è chiusa."
+    "match_ended": "Questa conversazione è chiusa.",
+    "invalid_password": "Password non corretta.",
+    "email_failed": "Non siamo riusciti a inviare l'email. Riprova tra poco."
   },
   "fieldErrors": {
     "invalid": "Valore non valido.",
@@ -322,5 +324,34 @@
   },
   "userProfile": {
     "notAvailable": "Questo profilo non è più disponibile."
+  },
+  "privacy": {
+    "title": "Privacy e dati",
+    "hint": "I tuoi diritti sui dati: copia, revoca del consenso, cancellazione.",
+    "policy": "Informativa privacy",
+    "terms": "Termini d'uso",
+    "export": "Scarica i miei dati",
+    "exportTitle": "Scaricare i tuoi dati?",
+    "exportBody": "Ti mandiamo a {{email}} un file zip con i tuoi dati, le foto e i messaggi che hai inviato. Puoi chiederlo fino a 3 volte al giorno.",
+    "exportSend": "Invia",
+    "exportSent": "Fatto: controlla la posta di {{email}} (anche lo spam).",
+    "revoke": "Revoca il consenso ai dati particolari"
+  },
+  "deleteAccount": {
+    "title": "Elimina account",
+    "consentTitle": "Revoca del consenso",
+    "intro": "Eliminare l'account è definitivo e non si può annullare.",
+    "consentIntro": "Senza i dati su orientamento e preferenze relazionali UNBOUND non può funzionare: revocare il consenso significa eliminare l'account, in modo definitivo.",
+    "consentAlternative": "Se vuoi solo condividere meno, puoi togliere dal profilo le scelte facoltative: come ti definisci, stato sentimentale, preferenze relazionali, cosa cerchi.",
+    "whatTitle": "Cosa cancelliamo",
+    "what": "Profilo e foto, Like e match, messaggi (le conversazioni spariscono anche per le altre), persone bloccate e segnalazioni. Ti mandiamo un'email di conferma.",
+    "exportFirst": "Se vuoi tenerne una copia, prima usa «Scarica i miei dati» in Impostazioni.",
+    "password": "La tua password",
+    "understood": "Ho capito che la cancellazione è definitiva.",
+    "confirmFirst": "Spunta la casella per confermare.",
+    "submit": "Elimina definitivamente",
+    "consentSubmit": "Revoca ed elimina l'account",
+    "doneTitle": "Account eliminato",
+    "doneBody": "Il tuo account e i tuoi dati sono stati cancellati. Ti abbiamo mandato un'email di conferma."
   }
 }

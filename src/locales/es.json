@@ -28,7 +28,9 @@
     "not_found": "Elemento no encontrado.",
     "daily_like_limit": "Has usado todos los likes de hoy.",
     "already_rated": "Ya has respondido a este perfil.",
-    "match_ended": "Esta conversación está cerrada."
+    "match_ended": "Esta conversación está cerrada.",
+    "invalid_password": "Contraseña incorrecta.",
+    "email_failed": "No hemos podido enviar el correo. Inténtalo de nuevo en un rato."
   },
   "fieldErrors": {
     "invalid": "Valor no válido.",
@@ -322,5 +324,34 @@
   },
   "userProfile": {
     "notAvailable": "Este perfil ya no está disponible."
+  },
+  "privacy": {
+    "title": "Privacidad y datos",
+    "hint": "Tus derechos sobre los datos: copia, retirada del consentimiento, eliminación.",
+    "policy": "Política de privacidad",
+    "terms": "Condiciones de uso",
+    "export": "Descargar mis datos",
+    "exportTitle": "¿Descargar tus datos?",
+    "exportBody": "Te enviamos a {{email}} un archivo zip con tus datos, las fotos y los mensajes que has enviado. Puedes pedirlo hasta 3 veces al día.",
+    "exportSend": "Enviar",
+    "exportSent": "Hecho: revisa el correo de {{email}} (también el spam).",
+    "revoke": "Retirar el consentimiento sobre categorías especiales de datos"
+  },
+  "deleteAccount": {
+    "title": "Eliminar cuenta",
+    "consentTitle": "Retirada del consentimiento",
+    "intro": "Eliminar la cuenta es definitivo y no se puede deshacer.",
+    "consentIntro": "Sin los datos sobre orientación y preferencias relacionales UNBOUND no puede funcionar: retirar el consentimiento significa eliminar la cuenta de forma definitiva.",
+    "consentAlternative": "Si solo quieres compartir menos, puedes quitar del perfil las opciones voluntarias: cómo te defines, situación sentimental, preferencias relacionales, qué buscas.",
+    "whatTitle": "Qué borramos",
+    "what": "Perfil y fotos, likes y matches, mensajes (las conversaciones desaparecen también para las demás), personas bloqueadas y denuncias. Te enviamos un correo de confirmación.",
+    "exportFirst": "Si quieres guardar una copia, antes usa «Descargar mis datos» en Ajustes.",
+    "password": "Tu contraseña",
+    "understood": "Entiendo que la eliminación es definitiva.",
+    "confirmFirst": "Marca la casilla para confirmar.",
+    "submit": "Eliminar definitivamente",
+    "consentSubmit": "Retirar y eliminar la cuenta",
+    "doneTitle": "Cuenta eliminada",
+    "doneBody": "Tu cuenta y tus datos se han borrado. Te hemos enviado un correo de confirmación."
   }
 }

@@ -9,7 +9,7 @@ type AuthValue = {
   status: Status;
   me: Me | null;
   signIn: (email: string, password: string) => Promise<void>;
-  signOut: () => Promise<void>;
+  signOut: (opts?: { local?: boolean }) => Promise<void>;
   setMe: (me: Me) => void;
   reload: () => Promise<void>;
   changeLanguage: (lang: Lang) => Promise<void>;
@@ -61,11 +61,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setStatus('signedIn');
   }, []);
 
-  const signOut = useCallback(async () => {
-    try {
-      await api('/auth/logout', { method: 'POST' });
-    } catch {
-      // usciamo comunque dal telefono
+  const signOut = useCallback(async (opts?: { local?: boolean }) => {
+    if (!opts?.local) {
+      try {
+        await api('/auth/logout', { method: 'POST' });
+      } catch {
+        // usciamo comunque dal telefono
+      }
     }
     await clearTokens();
     setMeState(null);

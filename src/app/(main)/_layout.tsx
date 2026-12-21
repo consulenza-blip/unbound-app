@@ -29,6 +29,7 @@ export default function MainLayout() {
       <Stack.Screen name="user/[id]" options={{ title: '' }} />
       <Stack.Screen name="report" options={{ title: t('report.title'), presentation: 'modal' }} />
       <Stack.Screen name="blocked" options={{ title: t('blocked.title') }} />
+      <Stack.Screen name="delete-account" options={{ title: t('deleteAccount.title') }} />
     </Stack>
   );
 }
