@@ -19,6 +19,7 @@ export type Profile = {
 export type Me = {
   id: number;
   email: string;
+  role: 'user' | 'admin';
   language: Lang;
   age: number | null;
   email_verified: boolean;

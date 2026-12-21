@@ -188,6 +188,49 @@ export function Loading() {
   );
 }
 
+/** Scelta tra due o tre viste (es. «I miei gruppi» / «Tutti») */
+export function Segmented<T extends string>({ items, value, onChange }: { items: { code: T; label: string }[]; value: T; onChange: (v: T) => void }) {
+  return (
+    <View style={styles.segmented}>
+      {items.map((it) => {
+        const on = it.code === value;
+        return (
+          <Pressable
+            key={it.code}
+            accessibilityRole="tab"
+            accessibilityState={{ selected: on }}
+            onPress={() => onChange(it.code)}
+            style={[styles.segment, on && { backgroundColor: colors.plum }]}
+          >
+            <Text style={{ color: on ? colors.text : colors.textMuted, fontWeight: on ? '700' : '500' }}>{it.label}</Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+/** Etichetta piccola (stato, categoria) */
+export function Tag({ label, tone = 'muted' }: { label: string; tone?: 'muted' | 'accent' | 'warning' | 'success' }) {
+  const color = tone === 'accent' ? colors.magenta : tone === 'warning' ? colors.error : tone === 'success' ? colors.success : colors.lilac;
+  return (
+    <View style={[styles.tag, { borderColor: color }]}>
+      <Text style={{ color, fontSize: 12, fontWeight: '600' }}>{label}</Text>
+    </View>
+  );
+}
+
+/** Messaggio al centro quando un elenco è vuoto */
+export function EmptyState({ title, body, children }: { title: string; body?: string; children?: React.ReactNode }) {
+  return (
+    <View style={{ padding: space.l, marginTop: space.l }}>
+      <Text style={[styles.title, { fontSize: 20, textAlign: 'center', marginBottom: space.s }]}>{title}</Text>
+      {body ? <Text style={[styles.body, { color: colors.textMuted, textAlign: 'center' }]}>{body}</Text> : null}
+      {children}
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.bg },
   scroll: { padding: space.l, paddingBottom: space.xl * 2 },
@@ -232,6 +275,16 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     paddingHorizontal: 14,
   },
+  segmented: {
+    flexDirection: 'row',
+    backgroundColor: colors.surface,
+    borderRadius: radius.pill,
+    borderWidth: 1,
+    borderColor: colors.border,
+    padding: 3,
+  },
+  segment: { flex: 1, alignItems: 'center', paddingVertical: 9, borderRadius: radius.pill },
+  tag: { borderWidth: 1, borderRadius: radius.pill, paddingHorizontal: 8, paddingVertical: 2, alignSelf: 'flex-start' },
   banner: {
     borderWidth: 1,
     borderColor: colors.error,

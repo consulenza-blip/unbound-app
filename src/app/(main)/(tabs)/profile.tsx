@@ -1,12 +1,12 @@
 import React, { useLayoutEffect } from 'react';
-import { Pressable, ScrollView, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { useNavigation, useRouter } from 'expo-router';
-import Ionicons from '@expo/vector-icons/Ionicons';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../../lib/auth';
 import { Body, Button, Loading } from '../../../components/ui';
 import { ProfileView } from '../../../components/ProfileView';
-import { colors, space } from '../../../theme';
+import { space } from '../../../theme';
+import { HeaderIcon, HeaderRight } from '../../../components/HeaderIcons';
 
 /** Il mio profilo, come lo vedono le altre */
 export default function MyProfile() {
@@ -18,9 +18,9 @@ export default function MyProfile() {
   useLayoutEffect(() => {
     navigation.setOptions({
       headerRight: () => (
-        <Pressable onPress={() => router.push('/settings')} hitSlop={12} style={{ paddingHorizontal: space.m }} accessibilityLabel={t('settings.title')}>
-          <Ionicons name="settings-outline" size={24} color={colors.text} />
-        </Pressable>
+        <HeaderRight>
+          <HeaderIcon name="settings-outline" onPress={() => router.push('/settings')} label={t('settings.title')} />
+        </HeaderRight>
       ),
     });
   }, [navigation, router, t]);

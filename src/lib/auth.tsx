@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { api, ApiError, clearTokens, loadTokens, saveTokens, setSessionExpiredHandler } from './api';
 import { initLanguage, setAppLanguage } from './i18n';
+import { unregisterPush } from './notifications';
 import type { Lang, LoginResponse, Me } from './types';
 
 type Status = 'loading' | 'offline' | 'signedOut' | 'signedIn';
@@ -63,6 +64,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signOut = useCallback(async (opts?: { local?: boolean }) => {
     if (!opts?.local) {
+      await unregisterPush(); // niente notifiche di questo account sul telefono dopo l'uscita
       try {
         await api('/auth/logout', { method: 'POST' });
       } catch {

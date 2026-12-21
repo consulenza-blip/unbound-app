@@ -2,6 +2,7 @@
   "expo": {
     "name": "UNBOUND",
     "slug": "unbound",
+    "owner": "onlinepeople",
     "version": "1.0.0",
     "orientation": "portrait",
     "scheme": "unbound",
@@ -9,15 +10,14 @@
     "userInterfaceStyle": "dark",
     "backgroundColor": "#0B0610",
     "ios": {
-      "supportsTablet": false,
-      "infoPlist": {}
+      "supportsTablet": false
     },
     "android": {
+      "package": "com.onlinepeople.unbound",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#0B0610"
-      },
-      "package": "com.onlinepeople.unbound"
+      }
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -35,14 +35,14 @@
           "microphonePermission": false
         }
       ],
-      "expo-font"
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "UNBOUND usa una posizione approssimativa solo per mostrare la distanza / UNBOUND usa una ubicación aproximada solo para mostrar la distancia."
+        }
+      ]
     ],
     "extra": {
-      "router": {
-        "asyncRoutes": {
-          "web": true
-        }
-      },
       "eas": {
         "projectId": "5ba8b701-7395-46db-bc18-ac86d976d308"
       }

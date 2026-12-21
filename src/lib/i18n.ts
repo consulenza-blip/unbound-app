@@ -8,6 +8,23 @@ import type { Lang } from './types';
 
 const LANG_KEY = 'unbound_lang';
 
+// Plurali (es. «1 Like» / «3 Like»): se il motore JavaScript del telefono non ha Intl.PluralRules,
+// basta la regola di italiano e spagnolo, «one» solo per 1.
+if (typeof Intl !== 'undefined' && typeof Intl.PluralRules === 'undefined') {
+  class SimplePluralRules {
+    select(n: number) {
+      return n === 1 ? 'one' : 'other';
+    }
+    resolvedOptions() {
+      return { locale: 'it', pluralCategories: ['one', 'other'] };
+    }
+    static supportedLocalesOf(locales: string[]) {
+      return locales;
+    }
+  }
+  (Intl as unknown as { PluralRules: unknown }).PluralRules = SimplePluralRules;
+}
+
 i18n.use(initReactI18next).init({
   resources: { it: { translation: it }, es: { translation: es } },
   lng: 'it',

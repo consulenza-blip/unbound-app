@@ -86,6 +86,8 @@ export default function Settings() {
         selected={[me?.language ?? 'it']}
         onToggle={setLang}
       />
+      <SectionLabel>{t('notifications.title')}</SectionLabel>
+      <Button title={t('notifications.manage')} onPress={() => router.push('/notification-settings')} variant="secondary" />
       <SectionLabel>{t('location.title')}</SectionLabel>
       <Body muted>{me?.location_shared ? t('location.on') : t('location.off')}</Body>
       <Button

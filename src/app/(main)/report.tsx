@@ -10,15 +10,28 @@ import { social } from '../../lib/social';
 import { space } from '../../theme';
 import { Body, Button, Checkbox, Chips, ErrorBanner, Field, Loading, SectionLabel } from '../../components/ui';
 
-/** Segnalazione di un profilo o di un messaggio, con blocco facoltativo */
+/** Segnalazione di un profilo, di un messaggio o di un contenuto della Community, con blocco facoltativo della persona */
 export default function Report() {
   const { t } = useTranslation();
   const router = useRouter();
-  const params = useLocalSearchParams<{ userId: string; name?: string; messageId?: string; photoId?: string }>();
+  const params = useLocalSearchParams<{
+    userId?: string;
+    name?: string;
+    messageId?: string;
+    photoId?: string;
+    postId?: string;
+    commentId?: string;
+    groupId?: string;
+    eventId?: string;
+  }>();
+  const num = (v?: string) => (v && Number(v) > 0 ? Number(v) : undefined);
+  const userId = num(params.userId);
+  // Gruppi ed eventi: si segnala il contenuto, senza bloccare nessuna
+  const canBlock = !!userId && !params.groupId && !params.eventId;
   const { options } = useOptions();
   const [reason, setReason] = useState<string | null>(null);
   const [note, setNote] = useState('');
-  const [block, setBlock] = useState(true);
+  const [block, setBlock] = useState(!params.postId && !params.commentId);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const name = params.name ?? '';
@@ -33,17 +46,22 @@ export default function Report() {
     setSending(true);
     setError(null);
     try {
+      const blocking = canBlock && block;
       await social.report({
-        user_id: Number(params.userId),
+        user_id: userId,
         reason,
         note: note.trim() || undefined,
-        message_id: params.messageId ? Number(params.messageId) : undefined,
-        photo_id: params.photoId ? Number(params.photoId) : undefined,
-        block,
+        message_id: num(params.messageId),
+        photo_id: num(params.photoId),
+        post_id: num(params.postId),
+        comment_id: num(params.commentId),
+        group_id: num(params.groupId),
+        event_id: num(params.eventId),
+        block: blocking,
       });
-      if (block) refreshMatches();
+      if (blocking) refreshMatches();
       Alert.alert(t('report.thanksTitle'), t('report.thanksBody'));
-      if (block) router.dismissAll();
+      if (blocking) router.dismissAll();
       else router.back();
     } catch (e) {
       setError(errorMessage(e instanceof ApiError ? e.code : 'generic'));
@@ -54,7 +72,19 @@ export default function Report() {
 
   return (
     <ScrollView contentContainerStyle={{ padding: space.l, paddingBottom: space.xl * 2 }} keyboardShouldPersistTaps="handled">
-      <Body>{params.messageId ? t('report.introMessage', { name }) : t('report.intro', { name })}</Body>
+      <Body>
+        {params.messageId
+          ? t('report.introMessage', { name })
+          : params.postId
+            ? t('report.introPost', { name })
+            : params.commentId
+              ? t('report.introComment', { name })
+              : params.groupId
+                ? t('report.introGroup', { name })
+                : params.eventId
+                  ? t('report.introEvent', { name })
+                  : t('report.intro', { name })}
+      </Body>
       <SectionLabel>{t('report.reason')}</SectionLabel>
       <Chips
         items={(options.report_reason ?? []).map((code) => ({ code, label: optionLabel('report_reason', code) }))}
@@ -63,7 +93,7 @@ export default function Report() {
       />
       <View style={{ height: space.l }} />
       <Field label={t('report.note')} value={note} onChangeText={setNote} multiline maxLength={500} placeholder={t('report.notePlaceholder')} />
-      <Checkbox checked={block} onChange={setBlock}>{t('report.alsoBlock', { name })}</Checkbox>
+      {canBlock ? <Checkbox checked={block} onChange={setBlock}>{t('report.alsoBlock', { name })}</Checkbox> : null}
       <ErrorBanner message={error} />
       <Button title={t('report.submit')} onPress={submit} loading={sending} />
       <Body muted>{t('report.privacy')}</Body>

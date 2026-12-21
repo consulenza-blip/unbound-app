@@ -30,6 +30,15 @@ export default function MainLayout() {
       <Stack.Screen name="report" options={{ title: t('report.title'), presentation: 'modal' }} />
       <Stack.Screen name="blocked" options={{ title: t('blocked.title') }} />
       <Stack.Screen name="delete-account" options={{ title: t('deleteAccount.title') }} />
+      <Stack.Screen name="group/[id]" options={{ title: '' }} />
+      <Stack.Screen name="group-new" options={{ title: t('groups.newTitle') }} />
+      <Stack.Screen name="groups-review" options={{ title: t('groups.reviewTitle') }} />
+      <Stack.Screen name="post/[id]" options={{ title: t('posts.title') }} />
+      <Stack.Screen name="post-new" options={{ title: t('posts.new') }} />
+      <Stack.Screen name="event/[id]" options={{ title: '' }} />
+      <Stack.Screen name="event-edit" options={{ title: '' }} />
+      <Stack.Screen name="notifications" options={{ title: t('notifications.title') }} />
+      <Stack.Screen name="notification-settings" options={{ title: t('notifications.title') }} />
     </Stack>
   );
 }

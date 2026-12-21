@@ -5,6 +5,8 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../../lib/auth';
 import { useMatches, useMatchesPolling } from '../../../lib/matchesStore';
+import { useNotificationsPolling, usePushNotifications } from '../../../lib/notifications';
+import { HeaderRight } from '../../../components/HeaderIcons';
 import { colors } from '../../../theme';
 
 type IconName = React.ComponentProps<typeof Ionicons>['name'];
@@ -18,6 +20,8 @@ export default function TabsLayout() {
   const { t } = useTranslation();
   const { status } = useAuth();
   useMatchesPolling(status === 'signedIn');
+  useNotificationsPolling(status === 'signedIn');
+  usePushNotifications(status === 'signedIn');
   const { matches } = useMatches();
   const unread = (matches ?? []).reduce((n, m) => n + m.unread, 0);
 
@@ -32,9 +36,12 @@ export default function TabsLayout() {
         tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.border },
         tabBarActiveTintColor: colors.magenta,
         tabBarInactiveTintColor: colors.textMuted,
+        headerRight: () => <HeaderRight />,
       }}
     >
       <Tabs.Screen name="discover" options={{ title: t('tabs.discover'), tabBarIcon: icon('compass', 'compass-outline') }} />
+      <Tabs.Screen name="community" options={{ title: t('tabs.community'), tabBarIcon: icon('people', 'people-outline') }} />
+      <Tabs.Screen name="events" options={{ title: t('tabs.events'), tabBarIcon: icon('calendar', 'calendar-outline') }} />
       <Tabs.Screen
         name="matches"
         options={{

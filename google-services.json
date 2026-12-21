@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "77771270932",
+    "project_id": "unbound-fa527",
+    "storage_bucket": "unbound-fa527.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:77771270932:android:e97cb1b347081e7d75b001",
+        "android_client_info": {
+          "package_name": "com.onlinepeople.unbound"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDUnCGJ8N2z03AEPs1Du6pb1VSaLnVDanw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

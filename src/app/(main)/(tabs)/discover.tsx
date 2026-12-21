@@ -14,6 +14,7 @@ import { hiddenUsers, social, type LikesInfo, type MiniUser, type PublicProfile 
 import { Avatar, ProfileView } from '../../../components/ProfileView';
 import { Body, Button, ErrorBanner, Loading } from '../../../components/ui';
 import { colors, radius, space } from '../../../theme';
+import { HeaderRight } from '../../../components/HeaderIcons';
 
 const LOCATION_PROMPT_KEY = 'unbound_location_prompt';
 
@@ -49,10 +50,12 @@ export default function Discover() {
   useLayoutEffect(() => {
     navigation.setOptions({
       headerRight: () => (
-        <Pressable onPress={() => router.push('/filters')} hitSlop={12} style={{ paddingHorizontal: space.m, flexDirection: 'row', alignItems: 'center', gap: 4 }} accessibilityLabel={t('filters.title')}>
-          <Ionicons name="options-outline" size={24} color={colors.text} />
-          {count > 0 ? <Text style={{ color: colors.magenta, fontWeight: '700' }}>{count}</Text> : null}
-        </Pressable>
+        <HeaderRight>
+          <Pressable onPress={() => router.push('/filters')} hitSlop={10} style={{ paddingHorizontal: space.s + 2, flexDirection: 'row', alignItems: 'center', gap: 4 }} accessibilityLabel={t('filters.title')}>
+            <Ionicons name="options-outline" size={24} color={colors.text} />
+            {count > 0 ? <Text style={{ color: colors.magenta, fontWeight: '700' }}>{count}</Text> : null}
+          </Pressable>
+        </HeaderRight>
       ),
     });
   }, [navigation, router, t, count]);

@@ -62,6 +62,19 @@ export function filtersQuery(f: Filters): string {
   return p.length ? `?${p.join('&')}` : '';
 }
 
+export type ReportBody = {
+  user_id?: number;
+  reason: string;
+  note?: string;
+  message_id?: number;
+  photo_id?: number;
+  post_id?: number;
+  comment_id?: number;
+  group_id?: number;
+  event_id?: number;
+  block?: boolean;
+};
+
 /** Persone bloccate o segnalate in questa sessione: Scopri le toglie subito, senza aspettare il server */
 export const hiddenUsers = new Set<number>();
 
@@ -89,9 +102,10 @@ export const social = {
     }),
   blocked: () => api<{ blocked: { user_id: number; display_name: string | null; blocked_at: string }[] }>('/blocks'),
   unblock: (userId: number) => api<{ ok: true }>(`/blocks/${userId}`, { method: 'DELETE' }),
-  report: (body: { user_id: number; reason: string; note?: string; message_id?: number; photo_id?: number; block?: boolean }) =>
+  report: (body: ReportBody) =>
     api<{ ok: true }>('/reports', { method: 'POST', body }).then((r) => {
-      hiddenUsers.add(body.user_id);
+      // Profili e messaggi: la persona sparisce subito da Scopri; contenuti della Community: solo se bloccata
+      if (body.user_id && (body.block || (!body.post_id && !body.comment_id))) hiddenUsers.add(body.user_id);
       return r;
     }),
 };
