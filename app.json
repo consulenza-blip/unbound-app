@@ -9,13 +9,15 @@
     "userInterfaceStyle": "dark",
     "backgroundColor": "#0B0610",
     "ios": {
-      "supportsTablet": false
+      "supportsTablet": false,
+      "infoPlist": {}
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#0B0610"
-      }
+      },
+      "package": "com.onlinepeople.unbound"
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -33,6 +35,16 @@
           "microphonePermission": false
         }
       ]
-    ]
+    ],
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "5ba8b701-7395-46db-bc18-ac86d976d308"
+      }
+    }
   }
 }

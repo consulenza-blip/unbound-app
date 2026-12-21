@@ -2,12 +2,13 @@ import React, { useState } from 'react';
 import { Alert, Image, Pressable, Text, View } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
+import { File } from 'expo-file-system';
 import { useTranslation } from 'react-i18next';
 import { api, ApiError, authHeaders } from '../lib/api';
 import { errorMessage } from '../lib/i18n';
 import { useAuth } from '../lib/auth';
 import type { Me, Photo } from '../lib/types';
-import { MAX_PHOTOS } from '../config';
+import { MAX_PHOTOS, SHOW_ERROR_DETAILS } from '../config';
 import { colors, radius, space } from '../theme';
 import { Body, Button, ErrorBanner } from './ui';
 
@@ -32,8 +33,9 @@ async function pickPhoto(): Promise<string | null> {
 
 function photoForm(uri: string): FormData {
   const form = new FormData();
-  // In React Native un file si invia come { uri, name, type }
-  form.append('photo', { uri, name: 'photo.jpg', type: 'image/jpeg' } as unknown as Blob);
+  // Da Expo SDK 56 il fetch globale è expo/fetch: non accetta più l'oggetto { uri, name, type }
+  // di React Native, vuole un File di expo-file-system (che ha bytes(), name e type).
+  form.append('photo', new File(uri) as unknown as Blob);
   return form;
 }
 
@@ -51,7 +53,10 @@ export default function PhotoManager() {
       const updated = await fn();
       if (updated) setMe(updated);
     } catch (e) {
-      setError(errorMessage(e instanceof ApiError ? e.code : 'generic'));
+      let message = errorMessage(e instanceof ApiError ? e.code : 'generic');
+      const detail = e instanceof ApiError ? e.detail : e instanceof Error ? e.message : undefined;
+      if (SHOW_ERROR_DETAILS && detail) message += ` (${detail})`;
+      setError(message);
     } finally {
       setBusy(null);
     }

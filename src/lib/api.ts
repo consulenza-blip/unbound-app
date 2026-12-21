@@ -8,6 +8,7 @@ export class ApiError extends Error {
     public status: number,
     public code: string,
     public fields: Record<string, string> = {},
+    public detail?: string, // messaggio tecnico originale, mostrato solo nelle build di prova
   ) {
     super(code);
   }
@@ -112,7 +113,7 @@ export async function api<T>(path: string, opts: RequestOptions = {}): Promise<T
     }
   } catch (e) {
     if (e instanceof ApiError) throw e;
-    throw new ApiError(0, 'network_error');
+    throw new ApiError(0, 'network_error', {}, e instanceof Error ? e.message : String(e));
   }
 
   const data = await res.json().catch(() => null);
