@@ -4,7 +4,8 @@ import * as ImagePicker from 'expo-image-picker';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import { File } from 'expo-file-system';
 import { useTranslation } from 'react-i18next';
-import { api, ApiError, authHeaders } from '../lib/api';
+import { api, ApiError } from '../lib/api';
+import { AuthImage } from './AuthImage';
 import { errorMessage } from '../lib/i18n';
 import { useAuth } from '../lib/auth';
 import type { Me, Photo } from '../lib/types';
@@ -94,8 +95,8 @@ export default function PhotoManager() {
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.m, marginTop: space.m }}>
         {photos.map((p, index) => (
           <View key={p.id} style={{ width: '47%' }}>
-            <Image
-              source={{ uri: p.url, headers: authHeaders() }}
+            <AuthImage
+              url={p.url}
               style={{ width: '100%', aspectRatio: 4 / 5, borderRadius: radius.m, backgroundColor: colors.surface }}
             />
             {index === 0 ? <Text style={{ color: colors.pink, marginTop: 6, fontWeight: '600' }}>{t('photos.main')}</Text> : null}

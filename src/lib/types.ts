@@ -23,6 +23,9 @@ export type Me = {
   language: Lang;
   age: number | null;
   email_verified: boolean;
+  /** Verifica della persona fatta sul telefono (Fase 3b) */
+  verified?: boolean;
+  verification_required?: boolean;
   profile: Profile;
   location_shared: boolean;
   photos: Photo[];

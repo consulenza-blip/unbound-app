@@ -1,7 +1,7 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import * as Localization from 'expo-localization';
-import * as SecureStore from 'expo-secure-store';
+import { storage } from './storage';
 import it from '../locales/it.json';
 import es from '../locales/es.json';
 import type { Lang } from './types';
@@ -32,16 +32,22 @@ i18n.use(initReactI18next).init({
   interpolation: { escapeValue: false },
 });
 
+// Versione da computer: la pagina dichiara la lingua in uso (lettori di schermo, traduzione del browser)
+i18n.on('languageChanged', (lng) => {
+  const doc = (globalThis as { document?: { documentElement?: { lang: string } } }).document;
+  if (doc?.documentElement) doc.documentElement.lang = lng === 'es' ? 'es' : 'it';
+});
+
 /** Lingua all'avvio: quella scelta in precedenza, altrimenti quella del telefono (spagnolo o italiano) */
 export async function initLanguage(): Promise<void> {
-  const saved = await SecureStore.getItemAsync(LANG_KEY);
+  const saved = await storage.getItemAsync(LANG_KEY);
   const device = Localization.getLocales()[0]?.languageCode;
   const lang: Lang = saved === 'it' || saved === 'es' ? saved : device === 'es' ? 'es' : 'it';
   await i18n.changeLanguage(lang);
 }
 
 export async function setAppLanguage(lang: Lang): Promise<void> {
-  await SecureStore.setItemAsync(LANG_KEY, lang);
+  await storage.setItemAsync(LANG_KEY, lang);
   await i18n.changeLanguage(lang);
 }
 

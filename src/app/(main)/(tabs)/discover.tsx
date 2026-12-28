@@ -3,7 +3,7 @@ import { ActivityIndicator, Alert, Modal, Pressable, ScrollView, Text, View } fr
 import { useFocusEffect, useNavigation, useRouter } from 'expo-router';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useTranslation } from 'react-i18next';
-import * as SecureStore from 'expo-secure-store';
+import { storage } from '../../../lib/storage';
 import { useAuth } from '../../../lib/auth';
 import { ApiError } from '../../../lib/api';
 import { errorMessage } from '../../../lib/i18n';
@@ -69,7 +69,7 @@ export default function Discover() {
     if (me?.location_shared) {
       refreshLocationQuietly().then((m) => m && setMe(m));
     } else {
-      SecureStore.getItemAsync(LOCATION_PROMPT_KEY).then((v) => setShowLocationPrompt(v !== 'no'));
+      storage.getItemAsync(LOCATION_PROMPT_KEY).then((v) => setShowLocationPrompt(v !== 'no'));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status]);
@@ -185,7 +185,7 @@ export default function Discover() {
 
   const askLocation = async () => {
     setShowLocationPrompt(false);
-    await SecureStore.setItemAsync(LOCATION_PROMPT_KEY, 'no');
+    await storage.setItemAsync(LOCATION_PROMPT_KEY, 'no');
     try {
       const r = await shareLocation();
       if (r.ok) {
@@ -201,7 +201,7 @@ export default function Discover() {
 
   const dismissLocation = async () => {
     setShowLocationPrompt(false);
-    await SecureStore.setItemAsync(LOCATION_PROMPT_KEY, 'no');
+    await storage.setItemAsync(LOCATION_PROMPT_KEY, 'no');
   };
 
   if (!ready || (queue === null && loading)) return <Loading />;

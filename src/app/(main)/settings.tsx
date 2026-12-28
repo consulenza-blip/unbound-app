@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Alert, Linking, ScrollView } from 'react-native';
+import { Alert, Linking, Platform, ScrollView } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../lib/auth';
@@ -96,6 +96,8 @@ export default function Settings() {
         loading={locBusy}
         variant="secondary"
       />
+      <SectionLabel hint={Platform.OS === 'web' ? t('linked.webHint') : t('linked.hint')}>{t('linked.title')}</SectionLabel>
+      <Button title={Platform.OS === 'web' ? t('linked.manageWeb') : t('linked.manage')} onPress={() => router.push('/linked-devices')} variant="secondary" />
       <SectionLabel>{t('blocked.title')}</SectionLabel>
       <Button title={t('blocked.manage')} onPress={() => router.push('/blocked')} variant="secondary" />
       <SectionLabel hint={t('privacy.hint')}>{t('privacy.title')}</SectionLabel>

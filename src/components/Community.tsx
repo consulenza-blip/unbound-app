@@ -2,7 +2,7 @@ import React from 'react';
 import { ActivityIndicator, Alert, Image, Pressable, Text, TextInput, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useTranslation } from 'react-i18next';
-import { authHeaders } from '../lib/api';
+import { AuthImage } from './AuthImage';
 import { eventBadge, eventWhen, type EventItem, type Group } from '../lib/community';
 import { currentLanguage, optionLabel } from '../lib/i18n';
 import { messageTime, type MiniUser } from '../lib/social';
@@ -84,7 +84,7 @@ export function EventCover({ url, height = 160, radiusTop = true }: { url: strin
       </View>
     );
   }
-  return <Image source={{ uri: url, headers: authHeaders() }} style={[{ height, width: '100%', backgroundColor: colors.surfaceAlt }, r]} resizeMode="cover" />;
+  return <AuthImage url={url} style={[{ height, width: '100%', backgroundColor: colors.surfaceAlt }, r]} resizeMode="cover" />;
 }
 
 export function EventStatusTag({ event }: { event: EventItem }) {

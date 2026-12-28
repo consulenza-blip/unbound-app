@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import * as SecureStore from 'expo-secure-store';
+import { storage } from './storage';
 import type { Filters } from './social';
 
 /** Filtri di Scopri, salvati sul telefono */
@@ -11,7 +11,7 @@ const listeners = new Set<() => void>();
 export async function loadFilters(): Promise<Filters> {
   if (!loaded) {
     try {
-      const raw = await SecureStore.getItemAsync(KEY);
+      const raw = await storage.getItemAsync(KEY);
       filters = raw ? (JSON.parse(raw) as Filters) : {};
     } catch {
       filters = {};
@@ -26,7 +26,7 @@ export async function saveFilters(f: Filters): Promise<void> {
   filters = f;
   loaded = true;
   listeners.forEach((l) => l());
-  await SecureStore.setItemAsync(KEY, JSON.stringify(f));
+  await storage.setItemAsync(KEY, JSON.stringify(f));
 }
 
 /** Quanti filtri sono attivi (per il numerino sul pulsante) */

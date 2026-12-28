@@ -1,3 +1,5 @@
+import { File } from 'expo-file-system';
+import { Platform } from 'react-native';
 import { api } from './api';
 
 /** Profilo di un'altra persona come arriva dalle API (mai email, data di nascita o coordinate) */
@@ -27,11 +29,49 @@ export type MatchItem = {
   id: number;
   created_at: string;
   user: MiniUser;
-  last_message: { text: string; mine: boolean; created_at: string } | null;
+  last_message: { text: string; kind: MessageKind; deleted: boolean; mine: boolean; created_at: string } | null;
   unread: number;
 };
 
-export type Message = { id: number; mine: boolean; text: string; created_at: string };
+export type MessageKind = 'text' | 'photo' | 'voice' | 'video';
+
+export type MessageMedia = {
+  url: string;
+  mime: string;
+  bytes: number;
+  duration_ms: number | null;
+  width: number | null;
+  height: number | null;
+};
+
+export type Message = {
+  id: number;
+  mine: boolean;
+  kind: MessageKind;
+  text: string;
+  media: MessageMedia | null;
+  /** Video più vecchio di 5 giorni: il file non c'è più */
+  media_expired?: boolean;
+  /** Per i video: quando verranno cancellati */
+  expires_at?: string | null;
+  edited: boolean;
+  deleted: boolean;
+  /** Fino a quando si può modificare (solo i propri messaggi), altrimenti null */
+  editable_until: string | null;
+  created_at: string;
+};
+
+export type MessagesPage = {
+  match: { id: number; user: MiniUser };
+  messages: Message[];
+  /** Messaggi già scaricati e poi modificati o eliminati (con since) */
+  changes: Message[];
+  has_more: boolean;
+  server_time: string;
+};
+
+/** File da allegare: sul telefono un uri locale; nel browser (solo prove) un Blob */
+export type Attachment = { uri: string; name: string; type: string; blob?: Blob };
 
 export type Filters = {
   age_min?: number;
@@ -89,12 +129,28 @@ export const social = {
   likesSummary: () => api<{ likes: LikesInfo; received_pending: number }>('/likes/summary'),
   matches: () => api<{ matches: MatchItem[] }>('/matches'),
   unmatch: (matchId: number) => api<{ ok: true }>(`/matches/${matchId}`, { method: 'DELETE' }),
-  messages: (matchId: number, opts: { after?: number; before?: number } = {}) => {
-    const q = opts.after ? `?after=${opts.after}` : opts.before ? `?before=${opts.before}` : '';
-    return api<{ match: { id: number; user: MiniUser }; messages: Message[]; has_more: boolean }>(`/matches/${matchId}/messages${q}`);
+  messages: (matchId: number, opts: { after?: number; before?: number; since?: string } = {}) => {
+    const q = opts.after
+      ? `?after=${opts.after}${opts.since ? `&since=${encodeURIComponent(opts.since)}` : ''}`
+      : opts.before
+        ? `?before=${opts.before}`
+        : '';
+    return api<MessagesPage>(`/matches/${matchId}/messages${q}`);
   },
   send: (matchId: number, text: string) =>
     api<{ message: Message }>(`/matches/${matchId}/messages`, { method: 'POST', body: { text } }),
+  sendMedia: (matchId: number, kind: Exclude<MessageKind, 'text'>, file: Attachment, opts: { caption?: string; durationMs?: number } = {}) => {
+    const form = new FormData();
+    form.append('kind', kind);
+    if (opts.caption) form.append('caption', opts.caption);
+    if (opts.durationMs != null) form.append('duration_ms', String(Math.round(opts.durationMs)));
+    // Sul telefono il fetch di Expo vuole un File di expo-file-system; nel browser un Blob
+    if (Platform.OS === 'web' && file.blob) form.append('file', file.blob, file.name);
+    else form.append('file', new File(file.uri) as unknown as Blob);
+    return api<{ message: Message }>(`/matches/${matchId}/media`, { method: 'POST', form });
+  },
+  editMessage: (id: number, text: string) => api<{ message: Message }>(`/messages/${id}`, { method: 'PUT', body: { text } }),
+  deleteMessage: (id: number, scope: 'me' | 'all') => api<{ ok: true }>(`/messages/${id}?for=${scope}`, { method: 'DELETE' }),
   block: (userId: number) =>
     api<{ ok: true }>('/blocks', { method: 'POST', body: { user_id: userId } }).then((r) => {
       hiddenUsers.add(userId);

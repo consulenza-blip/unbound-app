@@ -24,7 +24,10 @@ export default function Matches() {
 
   const row = ({ item }: { item: MatchItem }) => {
     const last = item.last_message;
-    const preview = last ? (last.mine ? t('matches.you', { text: last.text }) : last.text) : t('matches.newMatch');
+    let body = last?.text ?? '';
+    if (last?.deleted) body = t('matches.deleted');
+    else if (last && last.kind && last.kind !== 'text') body = last.text ? `${t(`matches.${last.kind}`)} · ${last.text}` : t(`matches.${last.kind}`);
+    const preview = last ? (last.mine ? t('matches.you', { text: body }) : body) : t('matches.newMatch');
     return (
       <Pressable
         onPress={() => router.push(`/chat/${item.id}`)}

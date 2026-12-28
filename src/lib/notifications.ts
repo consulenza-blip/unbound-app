@@ -2,7 +2,7 @@ import { useEffect, useSyncExternalStore } from 'react';
 import { AppState, Platform } from 'react-native';
 import Constants, { ExecutionEnvironment } from 'expo-constants';
 import * as Notifications from 'expo-notifications';
-import * as SecureStore from 'expo-secure-store';
+import { storage } from './storage';
 import { useRouter } from 'expo-router';
 import i18n from './i18n';
 import { api, ApiError } from './api';
@@ -159,7 +159,7 @@ export async function registerPush(): Promise<PushStatus> {
     if (!projectId) return 'unsupported';
     const { data: token } = await Notifications.getExpoPushTokenAsync({ projectId });
     await api('/push/token', { method: 'POST', body: { token, platform: Platform.OS === 'ios' ? 'ios' : 'android' } });
-    await SecureStore.setItemAsync(PUSH_KEY, token);
+    await storage.setItemAsync(PUSH_KEY, token);
     return 'ok';
   } catch {
     return 'error';
@@ -168,14 +168,14 @@ export async function registerPush(): Promise<PushStatus> {
 
 /** All'uscita dall'account il telefono smette di ricevere le notifiche di quell'account */
 export async function unregisterPush(): Promise<void> {
-  const token = await SecureStore.getItemAsync(PUSH_KEY);
+  const token = await storage.getItemAsync(PUSH_KEY);
   if (!token) return;
   try {
     await api('/push/token/remove', { method: 'POST', body: { token } });
   } catch {
     // il server lo toglie comunque quando il telefono passa a un altro account
   }
-  await SecureStore.deleteItemAsync(PUSH_KEY);
+  await storage.deleteItemAsync(PUSH_KEY);
 }
 
 export async function pushPermissionDenied(): Promise<boolean> {

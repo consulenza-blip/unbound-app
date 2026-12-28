@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Image, ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { authHeaders } from '../lib/api';
+import { AuthImage } from './AuthImage';
 import { optionLabel } from '../lib/i18n';
 import { Body, SectionLabel } from './ui';
 import { colors, radius, space } from '../theme';
@@ -59,7 +59,7 @@ function PhotoPager({ photos, width }: { photos: { id: number; url: string }[]; 
         style={{ width, height, borderRadius: radius.m, backgroundColor: colors.surface }}
       >
         {photos.map((p) => (
-          <Image key={p.id} source={{ uri: p.url, headers: authHeaders() }} style={{ width, height }} resizeMode="cover" />
+          <AuthImage key={p.id} url={p.url} style={{ width, height }} resizeMode="cover" />
         ))}
       </ScrollView>
       {photos.length > 1 ? (
@@ -119,7 +119,7 @@ export function ProfileView({ p, showEmpty = false, horizontalPadding = space.l 
 /** Foto rotonda piccola (elenco match, intestazione chat) */
 export function Avatar({ url, size = 52 }: { url: string | null; size?: number }) {
   return url ? (
-    <Image source={{ uri: url, headers: authHeaders() }} style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: colors.surface }} />
+    <AuthImage url={url} style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: colors.surface }} />
   ) : (
     <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: colors.surfaceAlt }} />
   );

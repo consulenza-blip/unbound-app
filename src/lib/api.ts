@@ -1,4 +1,4 @@
-import * as SecureStore from 'expo-secure-store';
+import { storage } from './storage';
 import { API_URL } from '../config';
 import type { Tokens } from './types';
 
@@ -24,23 +24,23 @@ let refreshing: Promise<boolean> | null = null;
 
 /** Carica i token salvati nel portachiavi del telefono. Restituisce true se esiste una sessione. */
 export async function loadTokens(): Promise<boolean> {
-  accessToken = await SecureStore.getItemAsync(ACCESS_KEY);
-  refreshToken = await SecureStore.getItemAsync(REFRESH_KEY);
+  accessToken = await storage.getItemAsync(ACCESS_KEY);
+  refreshToken = await storage.getItemAsync(REFRESH_KEY);
   return !!refreshToken;
 }
 
 export async function saveTokens(t: Pick<Tokens, 'access_token' | 'refresh_token'>): Promise<void> {
   accessToken = t.access_token;
   refreshToken = t.refresh_token;
-  await SecureStore.setItemAsync(ACCESS_KEY, t.access_token);
-  await SecureStore.setItemAsync(REFRESH_KEY, t.refresh_token);
+  await storage.setItemAsync(ACCESS_KEY, t.access_token);
+  await storage.setItemAsync(REFRESH_KEY, t.refresh_token);
 }
 
 export async function clearTokens(): Promise<void> {
   accessToken = null;
   refreshToken = null;
-  await SecureStore.deleteItemAsync(ACCESS_KEY);
-  await SecureStore.deleteItemAsync(REFRESH_KEY);
+  await storage.deleteItemAsync(ACCESS_KEY);
+  await storage.deleteItemAsync(REFRESH_KEY);
 }
 
 export function setSessionExpiredHandler(fn: () => void): void {

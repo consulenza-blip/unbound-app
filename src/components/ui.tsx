@@ -14,6 +14,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors, radius, space } from '../theme';
+import { LOGO } from './logoSource';
 
 export function Screen({ children, scroll = true }: { children: React.ReactNode; scroll?: boolean }) {
   const content = scroll ? (
@@ -35,7 +36,7 @@ export function Screen({ children, scroll = true }: { children: React.ReactNode;
 export function Logo({ size = 180 }: { size?: number }) {
   return (
     <Image
-      source={require('../../assets/logo.png')}
+      source={LOGO}
       style={{ width: size, height: size, borderRadius: size / 2, alignSelf: 'center' }}
       accessibilityIgnoresInvertColors
     />

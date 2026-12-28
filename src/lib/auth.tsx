@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { api, ApiError, clearTokens, loadTokens, saveTokens, setSessionExpiredHandler } from './api';
+import { clearMediaCache } from './chatMedia';
 import { initLanguage, setAppLanguage } from './i18n';
 import { unregisterPush } from './notifications';
 import type { Lang, LoginResponse, Me } from './types';
@@ -10,6 +11,8 @@ type AuthValue = {
   status: Status;
   me: Me | null;
   signIn: (email: string, password: string) => Promise<void>;
+  /** Accesso con token già pronti (computer collegato con il QR) */
+  signInWithTokens: (r: LoginResponse) => Promise<void>;
   signOut: (opts?: { local?: boolean }) => Promise<void>;
   setMe: (me: Me) => void;
   reload: () => Promise<void>;
@@ -48,19 +51,24 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     setSessionExpiredHandler(() => {
+      clearMediaCache();
       setMeState(null);
       setStatus('signedOut');
     });
     initLanguage().then(reload);
   }, [reload]);
 
-  const signIn = useCallback(async (email: string, password: string) => {
-    const r = await api<LoginResponse>('/auth/login', { method: 'POST', body: { email, password }, auth: false });
+  const signInWithTokens = useCallback(async (r: LoginResponse) => {
     await saveTokens(r);
     await setAppLanguage(r.me.language);
     setMeState(r.me);
     setStatus('signedIn');
   }, []);
+
+  const signIn = useCallback(async (email: string, password: string) => {
+    const r = await api<LoginResponse>('/auth/login', { method: 'POST', body: { email, password }, auth: false });
+    await signInWithTokens(r);
+  }, [signInWithTokens]);
 
   const signOut = useCallback(async (opts?: { local?: boolean }) => {
     if (!opts?.local) {
@@ -72,6 +80,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
     }
     await clearTokens();
+    clearMediaCache();
     setMeState(null);
     setStatus('signedOut');
   }, []);
@@ -85,8 +94,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [status]);
 
   const value = useMemo(
-    () => ({ status, me, signIn, signOut, setMe, reload, changeLanguage }),
-    [status, me, signIn, signOut, setMe, reload, changeLanguage],
+    () => ({ status, me, signIn, signInWithTokens, signOut, setMe, reload, changeLanguage }),
+    [status, me, signIn, signInWithTokens, signOut, setMe, reload, changeLanguage],
   );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

@@ -39,6 +39,9 @@ export default function MainLayout() {
       <Stack.Screen name="event-edit" options={{ title: '' }} />
       <Stack.Screen name="notifications" options={{ title: t('notifications.title') }} />
       <Stack.Screen name="notification-settings" options={{ title: t('notifications.title') }} />
+      <Stack.Screen name="video-record" options={{ headerShown: false, presentation: 'fullScreenModal' }} />
+      <Stack.Screen name="linked-devices" options={{ title: t('linked.title') }} />
+      <Stack.Screen name="scan-qr" options={{ headerShown: false, presentation: 'fullScreenModal' }} />
     </Stack>
   );
 }
